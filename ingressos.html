@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Garanta seu ingresso para a 5ª edição da Ane Cakes Fair em Ilhéus, Bahia.">
-  <title>Ane Cakes Fair | Ingressos</title>
+  <meta name="description" content="Garanta gratuitamente seu Passaporte Gastronômico para a Ane Cakes Fair, em Ilhéus, Bahia, nos dias 20 e 21 de fevereiro de 2027.">
+  <title>Ane Cakes Fair | Ingressos gratuitos</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Permite rolagem normal no Chrome, inclusive por gesto de toque no celular. */
     html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
     body{overscroll-behavior-y:auto}
     .tickets-page{max-width:none;margin:0;padding:0 0 90px;background:var(--paper)}
@@ -32,42 +31,26 @@
     .offer-buy:before{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-150px;top:-140px}
     .offer-buy:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(243,217,159,.18);border-radius:50%;left:-130px;bottom:-120px}
     .lot-badge{display:inline-flex;align-self:center;align-items:center;justify-content:center;padding:9px 17px;border:1px solid rgba(243,217,159,.48);border-radius:999px;color:#f3d99f;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-    .offer-buy h3{position:relative;z-index:1;font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1;margin:20px 0 4px}
-    .offer-buy .price{position:relative;z-index:1;font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:#fff;margin:5px 0 8px;font-weight:700}
-    .offer-buy .price-note{position:relative;z-index:1;font-size:11px;color:#f0d9d3;margin:0 0 27px}
+    .offer-buy h3{position:relative;z-index:1;font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1;margin:20px 0 10px}
+    .offer-buy .price{position:relative;z-index:1;font-family:"Cormorant Garamond",serif;font-size:clamp(42px,5vw,58px);line-height:1;color:#fff;margin:5px 0 24px;font-weight:700}
+    .offer-buy .price-note{position:relative;z-index:1;font-size:12px;color:#f0d9d3;margin:0 0 27px}
     .buy-button{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#f8d997,#e9bd67);color:#65101c;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:17px 25px;font-size:14px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .2s ease,box-shadow .2s ease}
     .buy-button:hover{transform:translateY(-3px);box-shadow:0 17px 35px rgba(0,0,0,.25)}
     .buy-button span{font-size:18px}
     .secure-note{position:relative;z-index:2;margin:17px 0 0;font-size:10px;color:#ead6cf;line-height:1.5}
-    .ticket-info{max-width:1060px;margin:38px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--red-dark);border-radius:20px;overflow:hidden;box-shadow:0 15px 40px rgba(61,32,20,.12)}
+    .ticket-info{max-width:1060px;margin:38px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--red-dark);border-radius:20px;overflow:hidden;box-shadow:0 15px 40px rgba(61,32,20,.12)}
     .ticket-info article{background:transparent;border-right:1px solid rgba(255,255,255,.18);border-radius:0;padding:27px 20px;text-align:center}
     .ticket-info article:last-child{border-right:0}
     .ticket-info strong{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;color:#f3d99f;margin-bottom:5px}
     .ticket-info span{font-size:11px;color:#f2ded8;line-height:1.5}
     .tickets-note{max-width:760px;margin:32px auto 0;padding:0 24px;text-align:center;color:#806c61;font-size:12px}
-    @media(max-width:850px){
-      .ticket-offer{grid-template-columns:1fr;margin-left:20px;margin-right:20px}
-      .ticket-info{grid-template-columns:1fr 1fr;margin-left:20px;margin-right:20px}
-      .ticket-info article:nth-child(2){border-right:0}
-      .ticket-info article:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.18)}
-    }
-    @media(max-width:620px){
-      .tickets-intro{padding:68px 22px 90px}
-      .tickets-intro h1{font-size:52px}
-      .tickets-intro p{font-size:14px}
-      .ticket-offer{grid-template-columns:1fr;margin:-32px 15px 0;border-radius:22px}
-      .offer-copy,.offer-buy{padding:34px 26px}
-      .offer-buy{min-height:350px}
-      .offer-buy .price{font-size:58px}
-      .ticket-info{grid-template-columns:1fr;margin:28px 15px 0}
-      .ticket-info article{border-right:0!important;border-bottom:1px solid rgba(255,255,255,.18)!important}
-      .ticket-info article:last-child{border-bottom:0!important}
-    }
+    @media(max-width:850px){.ticket-offer{grid-template-columns:1fr;margin-left:20px;margin-right:20px}.ticket-info{grid-template-columns:1fr;margin-left:20px;margin-right:20px}.ticket-info article{border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}.ticket-info article:last-child{border-bottom:0}}
+    @media(max-width:620px){.tickets-intro{padding:68px 22px 90px}.tickets-intro h1{font-size:52px}.tickets-intro p{font-size:14px}.ticket-offer{grid-template-columns:1fr;margin:-32px 15px 0;border-radius:22px}.offer-copy,.offer-buy{padding:34px 26px}.offer-buy{min-height:320px}.ticket-info{margin:28px 15px 0}}
   </style>
   <link rel="stylesheet" href="/roteiro-chat.css">
 </head>
 <body>
-  <div class="announcement">5ª EDIÇÃO · ILHÉUS, BAHIA · INGRESSOS</div>
+  <div class="announcement">5ª EDIÇÃO · ILHÉUS, BAHIA · ENTRADA GRATUITA</div>
 
   <header class="nav">
     <a class="brand" href="/"><img src="assets/image2.png" alt="Ane Cakes Fair"></a>
@@ -78,51 +61,51 @@
       <a href="/noticias/">Notícias</a>
       <a href="/ingressos/">Ingressos</a>
       <a href="/palestrantes/">Palestrantes</a><a href="/parceiros/">Parceiros</a>
-    <a href="/criesuatag">Crie sua Tag</a></nav>
-    <a class="nav-cta" href="https://www.sympla.com.br/evento/5-edicao-da-feira-gastronomica-ane-cakes-fair/3584385" target="_blank" rel="noopener noreferrer">Comprar ingresso</a>
+      <a href="/criesuatag">Crie sua Tag</a>
+    </nav>
+    <a class="nav-cta" href="/ingressos/">Garantir ingresso gratuito</a>
   </header>
 
   <main class="tickets-page">
     <section class="tickets-intro">
-      <span class="eyebrow">5ª edição · Ilhéus, Bahia</span>
-      <h1>Seu ingresso para uma experiência que começa <em>aqui.</em></h1>
+      <span class="eyebrow">5ª edição · Ilhéus, Bahia · 20 e 21 de fevereiro de 2027</span>
+      <h1>Uma experiência completa, com entrada <em>gratuita.</em></h1>
       <p>
-        Viva a Ane Cakes Fair de perto: confeitaria, sabores, conhecimento,
-        criatividade, empreendedorismo e encontros em uma experiência construída
-        para conectar pessoas e oportunidades.
+        A Ane Cakes Fair conecta território, ingredientes, saberes, criatividade,
+        gastronomia, empreendedorismo e cultura. Garanta seu passaporte e venha
+        viver essa experiência nos dias 20 e 21 de fevereiro de 2027.
       </p>
     </section>
 
-    <section class="ticket-offer" id="comprar" aria-label="Primeiro lote de ingressos">
+    <section class="ticket-offer" id="passaporte" aria-label="Passaporte Gastronômico Ane Cakes Fair">
       <div class="offer-copy">
-        <span class="eyebrow">Acesso à feira</span>
-        <h2>Ingresso do <em>1º lote</em></h2>
+        <span class="eyebrow">Acesso gratuito à feira</span>
+        <h2>Passaporte <em>Gastronômico</em> Ane Cakes Fair</h2>
         <p>
-          Garanta sua participação na 5ª edição da Ane Cakes Fair e aproveite
-          a programação, os expositores e as experiências gastronômicas do evento.
+          A entrada na Ane Cakes Fair é gratuita nos dois dias do evento.
+          Com o Passaporte Gastronômico, você poderá conhecer os expositores,
+          aproveitar a programação e participar das experiências oferecidas.
         </p>
-
         <ul class="offer-list">
-          <li>Acesso à experiência geral da feira</li>
+          <li>Entrada gratuita nos dois dias da feira</li>
           <li>Contato com expositores, marcas e profissionais</li>
-          <li>Experiências e degustações conforme a programação</li>
+          <li>Programação, experiências e degustações</li>
           <li>Um espaço para aprender, descobrir e criar conexões</li>
         </ul>
       </div>
-
       <div class="offer-buy">
-        <span class="lot-badge">Black Friday</span>
-        <h3>Garanta seu ingresso</h3>
-        <div class="price">R$ 49,99</div>
-        <p class="price-note">Taxas podem variar conforme o meio de pagamento.</p>
-        <a class="buy-button" href="https://www.sympla.com.br/evento/5-edicao-da-feira-gastronomica-ane-cakes-fair/3584385" target="_blank" rel="noopener noreferrer">
-          Comprar ingresso <span>↗</span>
+        <span class="lot-badge">Entrada gratuita</span>
+        <h3>Passaporte Gastronômico</h3>
+        <div class="price">Gratuito</div>
+        <p class="price-note">20 e 21 de fevereiro de 2027 · Ilhéus, Bahia</p>
+        <a class="buy-button" href="/ingressos/">
+          Garantir passaporte <span>↗</span>
         </a>
-        <p class="secure-note">Você será redirecionado para a página oficial de compra na Sympla.</p>
+        <p class="secure-note">Acesse a página oficial de ingressos da Ane Cakes Fair.</p>
       </div>
     </section>
 
-    <section class="ticket-offer" id="arena-kids" aria-label="Ingressos Arena Kids" style="margin-top:38px;">
+    <section class="ticket-offer" id="arena-kids" aria-label="Arena Kids" style="margin-top:38px;">
       <div class="offer-copy">
         <span class="eyebrow">Experiência infantil</span>
         <h2>Arena <em>Kids</em></h2>
@@ -132,43 +115,42 @@
           criatividade e sabor.
         </p>
         <ul class="offer-list">
-          <li>Ingresso exclusivo para a Arena Kids</li>
           <li>Espaço pensado para a diversão das crianças</li>
           <li>Experiências especiais dentro da programação infantil</li>
+          <li>Atividades para estimular criatividade e descobertas</li>
           <li>Mais uma opção para a família aproveitar a feira</li>
         </ul>
       </div>
       <div class="offer-buy">
-        <span class="lot-badge">Ingressos Arena Kids</span>
-        <h3>Black Friday</h3>
-        
-        <div class="price" style="font-size:56px;">R$ 29,99</div>
-        <p class="price-note">Ingresso individual para a Arena Kids.</p>
-        <a class="buy-button" href="https://www.sympla.com.br/evento/5-edicao-da-feira-gastronomica-ane-cakes-fair/3584385" target="_blank" rel="noopener noreferrer">
-          Comprar ingresso <span>↗</span>
+        <span class="lot-badge">Arena Kids</span>
+        <h3>Onde a diversão ganha sabor</h3>
+        <div class="price">Consulte a programação</div>
+        <p class="price-note">Informações e acesso disponíveis na página oficial de ingressos.</p>
+        <a class="buy-button" href="/ingressos/">
+          Ver ingressos <span>↗</span>
         </a>
-        <p class="secure-note">Você será redirecionado para a página oficial de compra na Sympla.</p>
+        <p class="secure-note">Acesse a página oficial de ingressos da Ane Cakes Fair.</p>
       </div>
     </section>
 
     <section class="ticket-info" aria-label="Informações rápidas">
       <article>
+        <strong>Entrada gratuita</strong>
+        <span>O acesso geral à feira é gratuito nos dois dias do evento.</span>
+      </article>
+      <article>
         <strong>Experiência</strong>
-        <span>Confeitaria, gastronomia, criatividade e conhecimento em um só lugar.</span>
+        <span>Confeitaria, gastronomia, criatividade, cultura e conhecimento em um só lugar.</span>
       </article>
       <article>
-        <strong>Conexões</strong>
-        <span>Encontre profissionais, marcas, empreendedores e pessoas apaixonadas pelo universo da confeitaria.</span>
-      </article>
-      <article>
-        <strong>Compra online</strong>
-        <span>O botão acima leva você diretamente à página de ingressos na Sympla.</span>
+        <strong>Passaporte</strong>
+        <span>Acesse a página oficial para conferir as informações e garantir seu ingresso.</span>
       </article>
     </section>
 
     <p class="tickets-note">
-      A programação, horários e condições do ingresso podem ser atualizados pela organização do evento.
-      Consulte as informações apresentadas na página de compra antes de finalizar.
+      A entrada geral na Ane Cakes Fair é gratuita nos dias 20 e 21 de fevereiro de 2027.
+      Consulte a página oficial para informações sobre a Arena Kids e atividades específicas.
     </p>
   </main>
 
@@ -194,7 +176,6 @@
         <strong>Ingressos</strong>
         <small>Ilhéus · Bahia</small>
       </a>
-    </div>
       <a class="footer-item" href="/admin/">
         <span class="footer-icon">⚛</span>
         <strong>Admin</strong>
@@ -208,6 +189,6 @@
   </footer>
 
   <script src="/roteiro-chat.js"></script>
-<script src="/lang-toggle.js" defer></script>
+  <script src="/lang-toggle.js" defer></script>
 </body>
 </html>
