@@ -4,10 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0; url=/admin-noticias.html">
-<title>ANE Cakes Fair | Painel de Notícias</title>
+<title>Administração | ANE Cakes Fair</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>body{font-family:'DM Sans',sans-serif;background:#f7efe4;color:#3d2817;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}.redirect-box{max-width:420px}.redirect-box h1{font-family:'Cormorant Garamond',serif;font-size:32px;margin:0 0 12px}.redirect-box p{color:#6a574d;line-height:1.6;margin:0 0 24px}.redirect-box a{display:inline-block;background:#6B2328;color:#fff;padding:13px 32px;border-radius:999px;text-decoration:none;font-weight:600}</style>
-</head><body><div class="redirect-box"><h1>Painel de Notícias</h1><p>Abrindo o novo painel editorial da ANE Cakes Fair.</p><a href="/admin-noticias.html">Acessar painel →</a></div><script>window.location.replace('/admin-noticias.html');</script></body></html>
+<style>
+:root{--paper:#f7efe4;--cream:#fffaf4;--ink:#3d2817;--muted:#6a574d;--red:#8e1028;--gold:#c6a15b;--line:#e8ddd1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:28px}
+main{width:min(760px,100%);background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:clamp(28px,6vw,58px);box-shadow:0 18px 55px #4b24100d}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+h1{font:600 clamp(36px,6vw,54px)/1.05 'Cormorant Garamond',serif;text-align:center;margin:12px 0;color:#241b17}
+.intro{text-align:center;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto 32px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.option{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:210px;transition:.2s;background:#fff}
+.option:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 25px #4b24100d}
+.option .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.option h2{font:600 27px 'Cormorant Garamond',serif;margin:12px 0 8px}
+.option p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 22px}
+.option strong{margin-top:auto;color:var(--red);font-size:13px}
+.foot{text-align:center;font-size:11px;color:#8c7a6c;margin:25px 0 0}
+@media(max-width:560px){.options{grid-template-columns:1fr}.option{min-height:175px}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">ANE CAKES FAIR · ÁREA ADMINISTRATIVA</div>
+<h1>Portal de Notícias</h1>
+<p class="intro">Escolha qual plataforma deseja acessar para administrar e publicar as notícias da ANE Cakes Fair. A identidade visual do portal público permanece a mesma.</p>
+<section class="options" aria-label="Plataformas de notícias">
+<a class="option" href="https://ane-story-engine.base44.app/admin" target="_blank" rel="noopener">
+<span class="tag">Plataforma anterior</span><h2>Portal de Notícias Base44</h2>
+<p>Acesse o painel administrativo que já era utilizado na plataforma Base44.</p>
+<strong>Acessar Base44 →</strong>
+</a>
+<a class="option" href="/admin-noticias.html">
+<span class="tag">Nova plataforma · Supabase</span><h2>Portal de Notícias Supabase</h2>
+<p>Crie, edite, salve rascunhos e publique notícias com capa e imagens inseridas no conteúdo.</p>
+<strong>Acessar novo painel →</strong>
+</a>
+</section>
+<p class="foot">ANE Cakes Fair · Da origem ao destino</p>
+</main>
+</body>
+</html>
