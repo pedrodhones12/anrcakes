@@ -59,7 +59,12 @@ var API_URL="https://ane-story-engine.base44.app/functions/news";
 const NEWS_SUPABASE=window.supabase.createClient("https://xzsjmwqmdiwcdpcobtbn.supabase.co","sb_publishable_v4T_iYo25zxVFXs9e-nkMA_JRJCUDQA");
 function escapeHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function formatDate(d){if(!d)return"";try{return new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})}catch(e){return""}}
-function mapNews(row){return {id:row.id,title:row.title,slug:row.slug,excerpt:row.excerpt,category:row.news_categories?row.news_categories.name:"Notícias",author_name:row.author_name,published_at:row.published_at,image_url:row.cover_image_path?NEWS_SUPABASE.storage.from("news-images").getPublicUrl(row.cover_image_path).data.publicUrl:null}}
+function newsTimestamp(n){
+  var value=n.published_at||n.publishedAt||n.created_at||n.createdAt||n.created_date||n.date||null;
+  var time=value?new Date(value).getTime():0;
+  return Number.isFinite(time)?time:0;
+}
+function mapNews(row){return {id:row.id,title:row.title,slug:row.slug,excerpt:row.excerpt,category:row.news_categories?row.news_categories.name:"Notícias",author_name:row.author_name,published_at:row.published_at||row.publishedAt||row.created_at||row.createdAt||row.created_date||row.date||null,image_url:row.cover_image_path?NEWS_SUPABASE.storage.from("news-images").getPublicUrl(row.cover_image_path).data.publicUrl:null}}
 function renderFeatured(n){
   var s=document.getElementById("featuredSection");
   if(!n)return;s.innerHTML="";
@@ -120,9 +125,16 @@ Promise.all([
   // Preserva as matérias antigas do Base44 e evita duplicar slugs já migrados/publicados no Supabase.
   var known={};modern.forEach(function(n){known[n.slug]=true});
   var all=modern.concat(legacy.filter(function(n){if(!n||!n.slug||known[n.slug])return false;known[n.slug]=true;return true}));
-  all.sort(function(a,b){return new Date(b.published_at||0)-new Date(a.published_at||0)});
-  if(all.length){renderFeatured(all[0]);renderGrid(all.slice(1));}
-  else{document.getElementById("newsGrid").innerHTML='<div class="news-empty">Nenhuma notícia publicada ainda. Volte em breve!</div>';}
+  // A matéria mais recente fica em destaque; todas as demais seguem para Últimas notícias.
+  all.sort(function(a,b){return newsTimestamp(b)-newsTimestamp(a)});
+  newsCurrentPage=1;
+  if(all.length){
+    renderFeatured(all[0]);
+    renderGrid(all.slice(1));
+  }else{
+    document.getElementById("featuredSection").innerHTML="";
+    renderGrid([]);
+  }
 }).catch(function(){
   document.getElementById("newsGrid").innerHTML='<div class="news-empty">Não foi possível carregar as notícias agora.</div>';
 });
