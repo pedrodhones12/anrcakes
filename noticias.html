@@ -47,7 +47,14 @@ body{overflow-x:hidden}
 @media(max-width:950px){.mobile-menu-btn{display:block}.nav-cta{display:none}.featured-img{height:240px}.featured-body{padding:24px}}
 @media(max-width:750px){.news-footer{grid-template-columns:1fr;gap:30px}.news-footer-cols{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr;gap:20px}.featured-img{height:200px}}
 @media(max-width:480px){.news-footer-cols{grid-template-columns:1fr}.featured-card h2{font-size:24px}}
-</style></head><body><div class="announcement">ANE CAKES FAIR · PORTAL DE NOTÍCIAS</div><header class="nav"><a class="brand" href="/"><img src="assets/image2.png" alt="Ane Cakes Fair"></a><nav class="main-nav"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a><a href="/palestrantes/">Palestrantes</a><a href="/parceiros/">Parceiros</a><a href="/criesuatag">Crie sua Tag</a></nav><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button><a class="nav-cta" href="/ingressos/">Ingressos</a></header><div class="mobile-menu" id="mobileMenu"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a><a href="/criesuatag">Crie sua Tag</a></div><main style="padding:100px 24px 80px"><div class="portal-header"><span class="eyebrow">Ane Cakes Fair · Informação</span><h1>Portal de <em>Notícias</em></h1><p>Acompanhe novidades, programação, convidadas, histórias, bastidores, oportunidades e tudo que acontece antes, durante e depois do evento.</p></div><section class="featured-wrap" id="featuredSection"></section><section class="latest-section"><h2>Últimas notícias</h2><div class="news-grid" id="newsGrid"><div class="news-loading"><span></span>Carregando notícias...</div></div></section></main><footer class="site-footer"><div class="news-footer"><div class="news-footer-brand"><strong>ANE CAKES FAIR</strong><p>O encontro que conecta confeitaria, empreendedorismo e oportunidades.</p></div><div class="news-footer-cols"><div class="news-footer-col"><h4>Navegação</h4><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a></div><div class="news-footer-col"><h4>Informações</h4><a href="/historia/">Sobre o evento</a><a href="/parceiros/">Parceiros</a><a href="/equipe/">Equipe</a><a href="/admin/" class="footer-admin">Admin</a></div><div class="news-footer-col"><h4>Redes Sociais</h4><a href="https://instagram.com/anecakesfair" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></div><div class="news-footer-bottom"><span>© 2026 Ane Cakes Fair · Todos os direitos reservados.</span><br><span>Desenvolvido por Construindo Sonhos Web</span></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+
+.news-pagination{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 26px}
+.news-page-btn{min-width:40px;height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 14px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+.news-page-btn:hover{border-color:var(--gold);color:var(--red)}
+.news-page-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.news-page-btn:disabled{opacity:.35;cursor:not-allowed}
+.news-page-status{text-align:center;color:#8a7165;font-size:12px;margin:-12px 0 22px}
+</style></head><body><div class="announcement">ANE CAKES FAIR · PORTAL DE NOTÍCIAS</div><header class="nav"><a class="brand" href="/"><img src="assets/image2.png" alt="Ane Cakes Fair"></a><nav class="main-nav"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a><a href="/palestrantes/">Palestrantes</a><a href="/parceiros/">Parceiros</a><a href="/criesuatag">Crie sua Tag</a></nav><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button><a class="nav-cta" href="/ingressos/">Ingressos</a></header><div class="mobile-menu" id="mobileMenu"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a><a href="/criesuatag">Crie sua Tag</a></div><main style="padding:100px 24px 80px"><div class="portal-header"><span class="eyebrow">Ane Cakes Fair · Informação</span><h1>Portal de <em>Notícias</em></h1><p>Acompanhe novidades, programação, convidadas, histórias, bastidores, oportunidades e tudo que acontece antes, durante e depois do evento.</p></div><section class="featured-wrap" id="featuredSection"></section><section class="latest-section"><h2>Últimas notícias</h2><nav class="news-pagination" id="newsPaginationTop" aria-label="Paginação das notícias"></nav><div class="news-page-status" id="newsPageStatus" aria-live="polite"></div><div class="news-grid" id="newsGrid"><div class="news-loading"><span></span>Carregando notícias...</div></div></section></main><footer class="site-footer"><div class="news-footer"><div class="news-footer-brand"><strong>ANE CAKES FAIR</strong><p>O encontro que conecta confeitaria, empreendedorismo e oportunidades.</p></div><div class="news-footer-cols"><div class="news-footer-col"><h4>Navegação</h4><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/ingressos/">Ingressos</a><a href="/caravanas/">Caravanas</a></div><div class="news-footer-col"><h4>Informações</h4><a href="/historia/">Sobre o evento</a><a href="/parceiros/">Parceiros</a><a href="/equipe/">Equipe</a><a href="/admin/" class="footer-admin">Admin</a></div><div class="news-footer-col"><h4>Redes Sociais</h4><a href="https://instagram.com/anecakesfair" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></div><div class="news-footer-bottom"><span>© 2026 Ane Cakes Fair · Todos os direitos reservados.</span><br><span>Desenvolvido por Construindo Sonhos Web</span></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var API_URL="https://ane-story-engine.base44.app/functions/news";
 const NEWS_SUPABASE=window.supabase.createClient("https://xzsjmwqmdiwcdpcobtbn.supabase.co","sb_publishable_v4T_iYo25zxVFXs9e-nkMA_JRJCUDQA");
 function escapeHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -63,15 +70,45 @@ function renderFeatured(n){
   var html='<a class="featured-card" href="/noticia-detalhe/?slug='+encodeURIComponent(n.slug)+'">'+img+'<div class="featured-body"><span class="featured-cat">'+escapeHtml(n.category)+'</span><h2>'+escapeHtml(n.title)+'</h2>'+(n.excerpt?'<p class="featured-excerpt">'+escapeHtml(n.excerpt)+'</p>':'')+metaHtml+'<span class="featured-btn">Ler notícia →</span></div></a>';
   s.innerHTML=html;
 }
+var newsGridItems=[];
+var newsCurrentPage=1;
+var NEWS_PER_PAGE=6;
+function renderPagination(){
+  var totalPages=Math.ceil(newsGridItems.length/NEWS_PER_PAGE);
+  var nav=document.getElementById("newsPaginationTop");
+  var status=document.getElementById("newsPageStatus");
+  if(!nav||!status)return;
+  if(totalPages<=1){nav.innerHTML="";status.textContent=newsGridItems.length?("Exibindo "+newsGridItems.length+" notícia(s)"):"";return;}
+  var html='<button class="news-page-btn" data-page="'+(newsCurrentPage-1)+'" '+(newsCurrentPage===1?'disabled':'')+' aria-label="Página anterior">‹</button>';
+  for(var p=1;p<=totalPages;p++){
+    html+='<button class="news-page-btn '+(p===newsCurrentPage?'active':'')+'" data-page="'+p+'" '+(p===newsCurrentPage?'aria-current="page"':'')+'>'+p+'</button>';
+  }
+  html+='<button class="news-page-btn" data-page="'+(newsCurrentPage+1)+'" '+(newsCurrentPage===totalPages?'disabled':'')+' aria-label="Próxima página">›</button>';
+  nav.innerHTML=html;
+  status.textContent='Página '+newsCurrentPage+' de '+totalPages+' · '+newsGridItems.length+' notícias';
+}
 function renderGrid(list){
+  newsGridItems=list||[];
   var grid=document.getElementById("newsGrid");
-  if(!list.length){grid.innerHTML='<div class="news-empty">Nenhuma notícia publicada ainda. Volte em breve!</div>';return}
-  grid.innerHTML=list.map(function(n){
+  if(!newsGridItems.length){grid.innerHTML='<div class="news-empty">Nenhuma notícia publicada ainda. Volte em breve!</div>';renderPagination();return}
+  var totalPages=Math.max(1,Math.ceil(newsGridItems.length/NEWS_PER_PAGE));
+  if(newsCurrentPage>totalPages)newsCurrentPage=totalPages;
+  var start=(newsCurrentPage-1)*NEWS_PER_PAGE;
+  var pageItems=newsGridItems.slice(start,start+NEWS_PER_PAGE);
+  grid.innerHTML=pageItems.map(function(n){
     var img=n.image_url?'<img class="news-card-img" src="'+escapeHtml(n.image_url)+'" alt="'+escapeHtml(n.title)+'">':'';
     var date=formatDate(n.published_at);
     return '<a class="news-card" href="/noticia-detalhe/?slug='+encodeURIComponent(n.slug)+'">'+img+'<div class="news-card-body"><span class="news-card-cat">'+escapeHtml(n.category)+'</span><h3>'+escapeHtml(n.title)+'</h3>'+(n.excerpt?'<p>'+escapeHtml(n.excerpt)+'</p>':'')+(date?'<div class="news-card-date">'+date+'</div>':'')+'</div></a>';
   }).join("");
+  renderPagination();
 }
+document.getElementById("newsPaginationTop").addEventListener("click",function(event){
+  var button=event.target.closest("button[data-page]");
+  if(!button||button.disabled)return;
+  newsCurrentPage=Number(button.getAttribute("data-page"));
+  renderGrid(newsGridItems);
+  document.querySelector(".latest-section").scrollIntoView({behavior:"smooth",block:"start"});
+});
 Promise.all([
   NEWS_SUPABASE.from("news").select("*,news_categories(name)").eq("status","published").not("published_at","is",null).lte("published_at",new Date().toISOString()).order("published_at",{ascending:false}),
   fetch(API_URL).then(function(r){if(!r.ok)throw new Error("Base44 indisponível");return r.json()}).catch(function(){return{success:false,news:[]}})
