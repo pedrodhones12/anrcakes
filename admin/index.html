@@ -15,7 +15,7 @@ main{width:min(760px,100%);background:var(--cream);border:1px solid var(--line);
 .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
 h1{font:600 clamp(36px,6vw,54px)/1.05 'Cormorant Garamond',serif;text-align:center;margin:12px 0;color:#241b17}
 .intro{text-align:center;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto 32px}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .option{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:210px;transition:.2s;background:#fff}
 .option:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 25px #4b24100d}
 .option .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
@@ -23,14 +23,14 @@ h1{font:600 clamp(36px,6vw,54px)/1.05 'Cormorant Garamond',serif;text-align:cent
 .option p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 22px}
 .option strong{margin-top:auto;color:var(--red);font-size:13px}
 .foot{text-align:center;font-size:11px;color:#8c7a6c;margin:25px 0 0}
-@media(max-width:560px){.options{grid-template-columns:1fr}.option{min-height:175px}}
+@media(max-width:760px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.options{grid-template-columns:1fr}.option{min-height:175px}}
 </style>
 </head>
 <body>
 <main>
 <div class="kicker">ANE CAKES FAIR · ÁREA ADMINISTRATIVA</div>
 <h1>Portal de Notícias</h1>
-<p class="intro">Escolha qual plataforma deseja acessar para administrar e publicar as notícias da ANE Cakes Fair. A identidade visual do portal público permanece a mesma.</p>
+<p class="intro">Escolha a área que deseja administrar: notícias ou dados dos participantes e da pesquisa de satisfação da ANE Cakes Fair.</p>
 <section class="options" aria-label="Plataformas de notícias">
 <a class="option" href="https://ane-story-engine.base44.app/admin" target="_blank" rel="noopener">
 <span class="tag">Plataforma anterior</span><h2>Portal de Notícias Base44</h2>
@@ -41,6 +41,11 @@ h1{font:600 clamp(36px,6vw,54px)/1.05 'Cormorant Garamond',serif;text-align:cent
 <span class="tag">Nova plataforma · Supabase</span><h2>Portal de Notícias Supabase</h2>
 <p>Crie, edite, salve rascunhos e publique notícias com capa e imagens inseridas no conteúdo.</p>
 <strong>Acessar novo painel →</strong>
+</a>
+<a class="option" href="/pesquisa-admin.html">
+<span class="tag">Pesquisa de satisfação · Supabase</span><h2>Banco de Dados do Evento</h2>
+<p>Consulte os participantes e as respostas da pesquisa de satisfação, além de gerenciar as perguntas do formulário.</p>
+<strong>Acessar dados do evento →</strong>
 </a>
 </section>
 <p class="foot">ANE Cakes Fair · Da origem ao destino</p>
