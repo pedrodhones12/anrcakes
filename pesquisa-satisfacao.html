@@ -59,7 +59,7 @@ const groups=[
 const root=document.getElementById('questions');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function rating(name){return '<div class="rating">'+Array.from({length:11},(_,i)=>'<label>'+i+'<input type="radio" name="'+name+'" value="'+i+'"></label>').join('')+'</div><span class="hint">0 = péssimo · 10 = excelente</span>'}
-function renderItem(q){let html='<div class="question" data-question="'+q.n+'"><div class="qtitle">'+q.n+'. '+esc(q.t)+'</div>';
+function renderItem(q){let html='<div class="question" data-question="'+q.n+'"><div class="qtitle">'+(q.customId?'• ':q.n+'. ') +esc(q.t)+'</div>';
 if(q.type==='radio'||q.type==='checks'){html+='<div class="options">'+q.o.map((o,i)=>'<label class="option"><input type="'+(q.type==='radio'?'radio':'checkbox')+'" name="q'+q.n+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join('')+'</div>'}
 if(q.type==='rating')html+=rating('q'+q.n);
 if(q.type==='ratings')html+=q.o.map((o,i)=>'<div style="padding:10px 0"><div class="qtitle" style="font-size:13px">'+esc(o)+'</div>'+rating('q'+q.n+'_'+i)+'</div>').join('');
@@ -72,7 +72,7 @@ async function loadCustomQuestions(){
   const {data,error}=await sb.from('ane_survey_questions').select('id,title,section,question_type,options,sort_order').eq('active',true).order('sort_order');
   if(error)throw error;
   if(data&&data.length){
-   const items=data.map((x,i)=>({n:10000+Number(x.sort_order||i+1),t:x.title,type:x.question_type,o:x.options||[],customId:x.id}));
+   const items=data.map((x,i)=>({n:10000+i,t:x.title,type:x.question_type,o:x.options||[],customId:x.id}));
    groups.push({title:'Perguntas adicionais',desc:'Perguntas incluídas pela organização da Ane Cakes Fair.',items});
    const html='<section class="section"><div class="section-head"><span class="number">+</span><div><h2>Perguntas adicionais</h2><p class="sub">Perguntas incluídas pela organização.</p></div></div>'+items.map(renderItem).join('')+'</section>';
    root.insertAdjacentHTML('beforeend',html);
